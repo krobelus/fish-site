@@ -1,5 +1,6 @@
 .PHONY: build
 build:
+	bundle install
 	cd site && bundle exec jekyll build --destination ../docs/
 	@# Sphinx likes to put stuff in _static and _sources.
 	@# Jekyll will strip these out except for a whitelist,
