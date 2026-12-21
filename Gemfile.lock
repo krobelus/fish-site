@@ -11,6 +11,7 @@ GEM
     em-websocket (0.5.3)
       eventmachine (>= 0.12.9)
       http_parser.rb (~> 0)
+    erb (6.1.0)
     eventmachine (1.2.7)
     ffi (1.17.2)
     forwardable-extended (2.6.0)
@@ -77,6 +78,7 @@ PLATFORMS
   ruby
 
 DEPENDENCIES
+  erb (~> 6.1)
   jekyll (= 4.4.1)
   jekyll-feed (= 0.17.0)
 
