@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>string-join - join strings with delimiter &#8212; fish-shell 4.9.3 documentation</title>
+    <title>string-join - join strings with delimiter &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -143,14 +143,14 @@ This is a limitation of Unix’ argument passing.</p>
 <span class="gp">&gt;_ </span><span class="nf">string</span><span class="w"> </span><span class="no">join0</span><span class="w"> </span><span class="no">file1</span><span class="w"> </span><span class="no">file2</span><span class="w"> </span><span class="no">file</span><span class="se">\n</span><span class="no">with</span><span class="se">\n</span><span class="no">multiple</span><span class="se">\n</span><span class="no">lines</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">du</span><span class="w"> </span><span class="no">--files0-from=-</span>
 
 <span class="go"># Just put the strings together without a separator</span>
-<span class="gp">&gt;_ </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">a</span><span class="w"> </span><span class="no">b</span><span class="w"> </span><span class="no">c</span>
+<span class="gp">&gt;_ </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">a</span><span class="w"> </span><span class="no">b</span><span class="w"> </span><span class="no">c</span>
 <span class="go">abc</span>
 
-<span class="gp">&gt;_ </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">markdown_list</span><span class="w"> </span><span class="s1">&#39;- first&#39;</span><span class="w"> </span><span class="s1">&#39;- second&#39;</span><span class="w"> </span><span class="s1">&#39;- third&#39;</span>
+<span class="gp">&gt;_ </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">markdown_list</span><span class="w"> </span><span class="s1">'- first'</span><span class="w"> </span><span class="s1">'- second'</span><span class="w"> </span><span class="s1">'- third'</span>
 <span class="go"># Strings with leading hyphens (also in variable expansions) are interpreted as flag arguments by default.</span>
 <span class="gp">&gt;_ </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="se">\n</span><span class="w"> </span><span class="o">$markdown_list</span>
 <span class="go">string join: - first: unknown option</span>
-<span class="go"># Use &#39;--&#39; to prevent this.</span>
+<span class="go"># Use '--' to prevent this.</span>
 <span class="gp">&gt;_ </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="se">\n</span><span class="w"> </span><span class="o">$markdown_list</span>
 <span class="go">- first</span>
 <span class="go">- second</span>
@@ -174,7 +174,7 @@ This is a limitation of Unix’ argument passing.</p>
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -210,7 +210,7 @@ This is a limitation of Unix’ argument passing.</p>
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

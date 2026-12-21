@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>set - display and change shell variables &#8212; fish-shell 4.9.3 documentation</title>
+    <title>set - display and change shell variables &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -159,7 +159,7 @@ They can be modified or erased.</p>
 <dt><strong>--path</strong></dt><dd><p>Treat specified variable as a <a class="reference internal" href="../language.html#variables-path"><span class="std std-ref">path variable</span></a>; variable will be split on colons (<code class="docutils literal notranslate"><span class="pre">:</span></code>) and will be displayed joined by colons when quoted (<code class="docutils literal notranslate"><span class="pre">echo</span> <span class="pre">&quot;$PATH&quot;</span></code>) or exported.</p>
 </dd>
 <dt><strong>--unpath</strong></dt><dd><p>Causes variable to no longer be treated as a <a class="reference internal" href="../language.html#variables-path"><span class="std std-ref">path variable</span></a>.
-Note: variables ending in “PATH” are automatically path variables.</p>
+Note: variables ending in “PATH” or “_DIRS” are automatically path variables.</p>
 </dd>
 </dl>
 <p>Further options:</p>
@@ -262,7 +262,7 @@ This allows capturing the output and exit status of a subcommand, like in <code 
 </div>
 <p>Outputs the path to Python if <code class="docutils literal notranslate"><span class="pre">type</span> <span class="pre">-p</span></code> returns true:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">set</span><span class="w"> </span><span class="no">python_path</span><span class="w"> </span><span class="o">(</span><span class="nf">type</span><span class="w"> </span><span class="no">-p</span><span class="w"> </span><span class="no">python</span><span class="o">)</span>
-<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">&quot;Python is at </span><span class="o">$python_path</span><span class="s2">&quot;</span>
+<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">"Python is at </span><span class="o">$python_path</span><span class="s2">"</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -311,7 +311,7 @@ This runs fish with a temporary home directory:</p>
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -347,7 +347,7 @@ This runs fish with a temporary home directory:</p>
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

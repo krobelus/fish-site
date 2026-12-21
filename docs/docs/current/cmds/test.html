@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>test - perform tests on files and text &#8212; fish-shell 4.9.3 documentation</title>
+    <title>test - perform tests on files and text &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -244,7 +244,7 @@
 </pre></div>
 </div>
 <p>If the variable <span class="target" id="index-0"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">MANPATH</span></code> is defined and not empty, print the contents. (If <span class="target" id="index-1"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">MANPATH</span></code> is not defined, then it will expand to zero arguments, unless quoted.)</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="no">-n</span><span class="w"> </span><span class="s2">&quot;</span><span class="o">$MANPATH</span><span class="s2">&quot;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="no">-n</span><span class="w"> </span><span class="s2">"</span><span class="o">$MANPATH</span><span class="s2">"</span>
 <span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="o">$MANPATH</span>
 <span class="nf">end</span>
 </pre></div>
@@ -252,7 +252,7 @@
 <p>Be careful with unquoted variables:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="no">-n</span><span class="w"> </span><span class="o">$MANPATH</span>
 <span class="w">    </span><span class="c"># This will also be reached if $MANPATH is unset,</span>
-<span class="w">    </span><span class="c"># because in that case we have `test -n`, so it checks if &quot;-n&quot; is non-empty, and it is.</span>
+<span class="w">    </span><span class="c"># because in that case we have `test -n`, so it checks if "-n" is non-empty, and it is.</span>
 <span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="o">$MANPATH</span>
 <span class="nf">end</span>
 </pre></div>
@@ -265,26 +265,26 @@
 </pre></div>
 </div>
 <p>Numerical comparisons will fail if one of the operands is not a number:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="no">42</span><span class="w"> </span><span class="no">-eq</span><span class="w"> </span><span class="s2">&quot;The answer to life, the universe and everything&quot;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="no">42</span><span class="w"> </span><span class="no">-eq</span><span class="w"> </span><span class="s2">"The answer to life, the universe and everything"</span>
 <span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="no">So</span><span class="w"> </span><span class="no">long</span><span class="w"> </span><span class="no">and</span><span class="w"> </span><span class="no">thanks</span><span class="w"> </span><span class="no">for</span><span class="w"> </span><span class="no">all</span><span class="w"> </span><span class="no">the</span><span class="w"> </span><span class="no">fish</span><span class="w"> </span><span class="c"># will not be executed</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
 <p>A common comparison is with <span class="target" id="index-2"></span><a class="reference internal" href="../language.html#envvar-status"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">status</span></code></a>:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="o">$status</span><span class="w"> </span><span class="no">-eq</span><span class="w"> </span><span class="no">0</span>
-<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">&quot;Previous command succeeded&quot;</span>
+<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">"Previous command succeeded"</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
 <p>The previous test can likewise be inverted:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="no">!</span><span class="w"> </span><span class="o">$status</span><span class="w"> </span><span class="no">-eq</span><span class="w"> </span><span class="no">0</span>
-<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">&quot;Previous command failed&quot;</span>
+<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">"Previous command failed"</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
 <p>which is logically equivalent to the following:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="o">$status</span><span class="w"> </span><span class="no">-ne</span><span class="w"> </span><span class="no">0</span>
-<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">&quot;Previous command failed&quot;</span>
+<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">"Previous command failed"</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -324,7 +324,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -360,7 +360,7 @@
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

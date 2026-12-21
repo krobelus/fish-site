@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>not - negate the exit status of a job &#8212; fish-shell 4.9.3 documentation</title>
+    <title>not - negate the exit status of a job &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -115,6 +115,7 @@
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">not</span></code> negates the exit status of another command. If the exit status is zero, <code class="docutils literal notranslate"><span class="pre">not</span></code> returns 1. Otherwise, <code class="docutils literal notranslate"><span class="pre">not</span></code> returns 0.</p>
+<p>In order to make it possible for the original status of the command to be recovered, <code class="docutils literal notranslate"><span class="pre">not</span></code> does not affect the <code class="docutils literal notranslate"><span class="pre">$pipestatus</span></code> environment variable. It only affects <code class="docutils literal notranslate"><span class="pre">$status</span></code>.</p>
 <p>Some other shells only support the <code class="docutils literal notranslate"><span class="pre">!</span></code> alias.</p>
 <p>The <strong>-h</strong> or <strong>--help</strong> option displays help about using this command.</p>
 </section>
@@ -144,7 +145,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -180,7 +181,7 @@
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

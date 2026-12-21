@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Contributing To fish &#8212; fish-shell 4.9.3 documentation</title>
+    <title>Contributing To fish &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="_static/pydoctheme.css?v=f89b4716" />
-    <script src="_static/documentation_options.js?v=07525500"></script>
+    <script src="_static/documentation_options.js?v=27e24ea9"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
         <li class="nav-item nav-item-this"><a href="">Contributing To fish</a></li>
@@ -88,8 +88,8 @@
 <h4><a href="index.html">Sections</a></h4>
 <ul>
 <li><a class="reference internal" href="#">Contributing To fish</a><ul>
-<li><a class="reference internal" href="#mailing-list">Mailing List</a></li>
 <li><a class="reference internal" href="#github">GitHub</a></li>
+<li><a class="reference internal" href="#mailing-list">Mailing List</a></li>
 <li><a class="reference internal" href="#guidelines">Guidelines</a></li>
 <li><a class="reference internal" href="#commit-history">Commit History</a></li>
 <li><a class="reference internal" href="#contributing-completions">Contributing completions</a></li>
@@ -136,11 +136,6 @@
 <p>Contributions are welcome, and there are many ways to contribute!</p>
 <p>Whether you want to change some of the core Rust source, enhance or add a completion script or function,
 improve the documentation or translate something, this document will tell you how.</p>
-<section id="mailing-list">
-<h2>Mailing List<a class="headerlink" href="#mailing-list" title="Link to this heading">¶</a></h2>
-<p>Send patches to the public mailing list: <a class="reference external" href="mailto:~krobelus/fish-shell&#37;&#52;&#48;lists&#46;sr&#46;ht">mailto:~krobelus/fish-shell<span>&#64;</span>lists<span>&#46;</span>sr<span>&#46;</span>ht</a>.
-Archives are available at <a class="reference external" href="https://lists.sr.ht/~krobelus/fish-shell/">https://lists.sr.ht/~krobelus/fish-shell/</a>.</p>
-</section>
 <section id="github">
 <h2>GitHub<a class="headerlink" href="#github" title="Link to this heading">¶</a></h2>
 <p>fish is available on GitHub, at <a class="reference external" href="https://github.com/fish-shell/fish-shell">https://github.com/fish-shell/fish-shell</a>.</p>
@@ -162,6 +157,11 @@ For that, you’ll require:</p>
 <p>Of course not everything is required always - if you just want to contribute something to the documentation you’ll just need Sphinx,
 and if the change is very simple and obvious you can just send it in. Use your judgement!</p>
 <p>Once you have your changes, open a pull request on <a class="reference external" href="https://github.com/fish-shell/fish-shell/pulls">https://github.com/fish-shell/fish-shell/pulls</a>.</p>
+</section>
+<section id="mailing-list">
+<h2>Mailing List<a class="headerlink" href="#mailing-list" title="Link to this heading">¶</a></h2>
+<p>As an alternative to GitHub, send patches to the public mailing list: <a class="reference external" href="mailto:~krobelus/fish-shell&#37;&#52;&#48;lists&#46;sr&#46;ht">mailto:~krobelus/fish-shell<span>&#64;</span>lists<span>&#46;</span>sr<span>&#46;</span>ht</a>.
+Archives are available at <a class="reference external" href="https://lists.sr.ht/~krobelus/fish-shell/">https://lists.sr.ht/~krobelus/fish-shell/</a>.</p>
 </section>
 <section id="guidelines">
 <h2>Guidelines<a class="headerlink" href="#guidelines" title="Link to this heading">¶</a></h2>
@@ -266,13 +266,13 @@ make sure you have syntax and filetype functionality in <code class="docutils li
 </div>
 <p>Then turn on some options for nicer display of fish scripts in
 <code class="docutils literal notranslate"><span class="pre">~/.vim/ftplugin/fish.vim</span></code>:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot; Set up :make to use fish for syntax checking.</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="s2">" Set up :make to use fish for syntax checking.</span>
 <span class="s2">compiler fish</span>
 
-<span class="s2">&quot;</span><span class="w"> </span><span class="no">Set</span><span class="w"> </span><span class="no">this</span><span class="w"> </span><span class="no">to</span><span class="w"> </span><span class="no">have</span><span class="w"> </span><span class="no">long</span><span class="w"> </span><span class="no">lines</span><span class="w"> </span><span class="no">wrap</span><span class="w"> </span><span class="no">inside</span><span class="w"> </span><span class="no">comments.</span>
+<span class="s2">"</span><span class="w"> </span><span class="no">Set</span><span class="w"> </span><span class="no">this</span><span class="w"> </span><span class="no">to</span><span class="w"> </span><span class="no">have</span><span class="w"> </span><span class="no">long</span><span class="w"> </span><span class="no">lines</span><span class="w"> </span><span class="no">wrap</span><span class="w"> </span><span class="no">inside</span><span class="w"> </span><span class="no">comments.</span>
 <span class="nf">setlocal</span><span class="w"> </span><span class="no">textwidth=79</span>
 
-<span class="gr">&quot;</span><span class="s2"> Enable folding of block structures in fish.</span>
+<span class="gr">"</span><span class="s2"> Enable folding of block structures in fish.</span>
 <span class="s2">setlocal foldmethod=expr</span>
 </pre></div>
 </div>
@@ -281,8 +281,8 @@ make sure you have syntax and filetype functionality in <code class="docutils li
 melpa and melpa-stable) and <code class="docutils literal notranslate"><span class="pre">(setq-default</span> <span class="pre">indent-tabs-mode</span> <span class="pre">nil)</span></code> for
 it (via a hook or in <code class="docutils literal notranslate"><span class="pre">use-package</span></code>s “:init” block). It can also be
 made to run fish_indent via e.g.</p>
-<div class="highlight-elisp notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="nv">add-hook</span><span class="w"> </span><span class="ss">&#39;fish-mode-hook</span><span class="w"> </span><span class="p">(</span><span class="nb">lambda</span><span class="w"> </span><span class="p">()</span>
-<span class="w">    </span><span class="p">(</span><span class="nv">add-hook</span><span class="w"> </span><span class="ss">&#39;before-save-hook</span><span class="w"> </span><span class="ss">&#39;fish_indent-before-save</span><span class="p">)))</span>
+<div class="highlight-elisp notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="nv">add-hook</span><span class="w"> </span><span class="ss">'fish-mode-hook</span><span class="w"> </span><span class="p">(</span><span class="nb">lambda</span><span class="w"> </span><span class="p">()</span>
+<span class="w">    </span><span class="p">(</span><span class="nv">add-hook</span><span class="w"> </span><span class="ss">'before-save-hook</span><span class="w"> </span><span class="ss">'fish_indent-before-save</span><span class="p">)))</span>
 </pre></div>
 </div>
 </section>
@@ -447,15 +447,15 @@ section for details.</p>
 <p>Many tools are available for editing translation files, including
 command-line and graphical user interface programs. For simple use, you can use your text editor.</p>
 <p>Open up the PO file, for example <code class="docutils literal notranslate"><span class="pre">localization/po/sv.po</span></code>, and you’ll see something like:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">msgid</span><span class="w"> </span><span class="s2">&quot;%s: No suitable job\n&quot;</span>
-<span class="nf">msgstr</span><span class="w"> </span><span class="s2">&quot;&quot;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">msgid</span><span class="w"> </span><span class="s2">"%s: No suitable job\n"</span>
+<span class="nf">msgstr</span><span class="w"> </span><span class="s2">""</span>
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">msgid</span></code> here is the “name” of the string to translate, typically the English string to translate.
 The second line (<code class="docutils literal notranslate"><span class="pre">msgstr</span></code>) is where your translation goes.</p>
 <p>For example:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">msgid</span><span class="w"> </span><span class="s2">&quot;%s: No suitable job\n&quot;</span>
-<span class="nf">msgstr</span><span class="w"> </span><span class="s2">&quot;%s: Inget passande jobb\n&quot;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">msgid</span><span class="w"> </span><span class="s2">"%s: No suitable job\n"</span>
+<span class="nf">msgstr</span><span class="w"> </span><span class="s2">"%s: Inget passande jobb\n"</span>
 </pre></div>
 </div>
 <p>Any <code class="docutils literal notranslate"><span class="pre">%s</span></code> or <code class="docutils literal notranslate"><span class="pre">%d</span></code> are placeholders that fish will use for formatting at runtime. It is important that they match - the translated string must have the same placeholders in the same order.</p>
@@ -514,9 +514,9 @@ or a copy of stdin if formatting failed.
 Instead of invoking Cargo each time, you could also invoke the <code class="docutils literal notranslate"><span class="pre">xtask</span></code> binary if it exists.</p>
 <p>A simple format-on-write setup in Vim:</p>
 <div class="highlight-vim notranslate"><div class="highlight"><pre><span></span><span class="k">function</span> FormatFTL<span class="p">()</span>
-    <span class="k">let</span> cursor <span class="p">=</span> getpos<span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+    <span class="k">let</span> <span class="k">cursor</span> <span class="p">=</span> <span class="k">getpos</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
     :%<span class="p">!</span>cargo <span class="p">--</span>quiet xtask fluent format <span class="p">-</span>
-    <span class="k">call</span> setpos<span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">,</span> cursor<span class="p">)</span>
+    <span class="k">call</span> <span class="k">setpos</span><span class="p">(</span><span class="s1">'.'</span><span class="p">,</span> <span class="k">cursor</span><span class="p">)</span>
 <span class="k">endfunction</span>
 
 augroup ftl
@@ -526,14 +526,14 @@ augroup END
 </pre></div>
 </div>
 <p>or equivalently in Lua for NeoVim:</p>
-<div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">augroup_ftl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">api</span><span class="p">.</span><span class="nf">nvim_create_augroup</span><span class="p">(</span><span class="s2">&quot;ftl&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">clear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
-<span class="nv">vim</span><span class="p">.</span><span class="py">api</span><span class="p">.</span><span class="nf">nvim_create_autocmd</span><span class="p">(</span><span class="s2">&quot;BufWritePre&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-lua notranslate"><div class="highlight"><pre><span></span><span class="kd">local</span><span class="w"> </span><span class="nv">augroup_ftl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">api</span><span class="p">.</span><span class="nf">nvim_create_augroup</span><span class="p">(</span><span class="s2">"ftl"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">clear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+<span class="nv">vim</span><span class="p">.</span><span class="py">api</span><span class="p">.</span><span class="nf">nvim_create_autocmd</span><span class="p">(</span><span class="s2">"BufWritePre"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nv">group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">augroup_ftl</span><span class="p">,</span>
-<span class="w">    </span><span class="nv">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;*.ftl&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nv">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"*.ftl"</span><span class="p">,</span>
 <span class="w">    </span><span class="nv">callback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span>
-<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">cursor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">fn</span><span class="p">.</span><span class="nf">getpos</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)</span>
-<span class="w">        </span><span class="nv">vim</span><span class="p">.</span><span class="nf">cmd</span><span class="p">(</span><span class="s2">&quot;%!cargo --quiet xtask fluent format -&quot;</span><span class="p">)</span>
-<span class="w">        </span><span class="nv">vim</span><span class="p">.</span><span class="py">fn</span><span class="p">.</span><span class="nf">setpos</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span><span class="w"> </span><span class="nv">cursor</span><span class="p">)</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">cursor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">vim</span><span class="p">.</span><span class="py">fn</span><span class="p">.</span><span class="nf">getpos</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">vim</span><span class="p">.</span><span class="nf">cmd</span><span class="p">(</span><span class="s2">"%!cargo --quiet xtask fluent format -"</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">vim</span><span class="p">.</span><span class="py">fn</span><span class="p">.</span><span class="nf">setpos</span><span class="p">(</span><span class="s2">"."</span><span class="p">,</span><span class="w"> </span><span class="nv">cursor</span><span class="p">)</span>
 <span class="w">    </span><span class="kr">end</span><span class="p">,</span>
 <span class="p">})</span>
 </pre></div>
@@ -555,8 +555,8 @@ consider updating the <code class="docutils literal notranslate"><span class="pr
 <p>All non-debug messages output for user consumption should be marked for translation.
 In Rust, this requires the use of the <code class="docutils literal notranslate"><span class="pre">localize!</span></code> macro for Fluent localization, e.g.:</p>
 <div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="n">localize</span><span class="o">!</span><span class="p">(</span>
-<span class="w">    </span><span class="s">&quot;some-message-id&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;English version of the message. Must be a valid Fluent message definition. Example variables: { $var1 }, { $var2 }&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="n">var1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;some string&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"some-message-id"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"English version of the message. Must be a valid Fluent message definition. Example variables: { $var1 }, { $var2 }"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">var1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"some string"</span><span class="p">,</span>
 <span class="w">    </span><span class="n">var2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span>
 <span class="p">);</span>
 </pre></div>
@@ -586,7 +586,7 @@ or, for languages into which you can translate,
 update the translation and remove the annotation manually.</p>
 <p>Legacy gettext localization uses the <code class="docutils literal notranslate"><span class="pre">wgettext!</span></code> or <code class="docutils literal notranslate"><span class="pre">wgettext_fmt!</span></code> macros.
 New code should use Fluent instead.</p>
-<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="n">streams</span><span class="p">.</span><span class="n">out</span><span class="p">.</span><span class="n">appendln</span><span class="p">(</span><span class="o">&amp;</span><span class="n">wgettext_fmt</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;%s: There are no jobs&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="n">streams</span><span class="p">.</span><span class="n">out</span><span class="p">.</span><span class="n">appendln</span><span class="p">(</span><span class="o">&amp;</span><span class="n">wgettext_fmt</span><span class="o">!</span><span class="p">(</span><span class="s">"%s: There are no jobs"</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
 </pre></div>
 </div>
 <p>For explicit localization in fish scripts,
@@ -595,12 +595,12 @@ for our message extraction script to find them.
 They must also be translated via a command substitution.
 This means that the following are <strong>not</strong> valid:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">echo</span><span class="w"> </span><span class="o">(</span><span class="nf">_</span><span class="w"> </span><span class="no">hello</span><span class="o">)</span>
-<span class="nf">_</span><span class="w"> </span><span class="s2">&quot;goodbye&quot;</span>
+<span class="nf">_</span><span class="w"> </span><span class="s2">"goodbye"</span>
 </pre></div>
 </div>
 <p>Above should be written like this instead:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">echo</span><span class="w"> </span><span class="o">(</span><span class="nf">_</span><span class="w"> </span><span class="s2">&quot;hello&quot;</span><span class="o">)</span>
-<span class="nf">echo</span><span class="w"> </span><span class="o">(</span><span class="nf">_</span><span class="w"> </span><span class="s2">&quot;goodbye&quot;</span><span class="o">)</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">echo</span><span class="w"> </span><span class="o">(</span><span class="nf">_</span><span class="w"> </span><span class="s2">"hello"</span><span class="o">)</span>
+<span class="nf">echo</span><span class="w"> </span><span class="o">(</span><span class="nf">_</span><span class="w"> </span><span class="s2">"goodbye"</span><span class="o">)</span>
 </pre></div>
 </div>
 <p>You can use either single or double quotes to enclose the
@@ -644,7 +644,7 @@ where the output has been created by or edited with one of these tools.</p>
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
         <li class="nav-item nav-item-this"><a href="">Contributing To fish</a></li>
@@ -679,7 +679,7 @@ where the output has been created by or edited with one of these tools.</p>
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

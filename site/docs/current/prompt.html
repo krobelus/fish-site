@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Writing your own prompt &#8212; fish-shell 4.9.3 documentation</title>
+    <title>Writing your own prompt &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="_static/pydoctheme.css?v=f89b4716" />
-    <script src="_static/documentation_options.js?v=07525500"></script>
+    <script src="_static/documentation_options.js?v=27e24ea9"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
         <li class="nav-item nav-item-this"><a href="">Writing your own prompt</a></li>
@@ -124,7 +124,7 @@
 <h2>Our first prompt<a class="headerlink" href="#our-first-prompt" title="Link to this heading">¶</a></h2>
 <p>Let’s look at a very simple example:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_prompt</span>
-<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="o">$PWD</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="o">$PWD</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -136,7 +136,7 @@
 <h2>Formatting<a class="headerlink" href="#formatting" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">echo</span></code> adds spaces between its arguments. If you don’t want those, you can use <a class="reference internal" href="cmds/string-join.html"><span class="doc">string join</span></a> like this:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_prompt</span>
-<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$PWD</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$PWD</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -153,7 +153,7 @@
 <p><code class="docutils literal notranslate"><span class="pre">set_color</span></code> can also handle RGB colors like <code class="docutils literal notranslate"><span class="pre">set_color</span> <span class="pre">23b455</span></code>, and other formatting options including bold and italics.</p>
 <p>So, taking our previous prompt and adding some color:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_prompt</span>
-<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">$PWD</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">$PWD</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -170,13 +170,13 @@ effect as:</p>
 <h2>Shortening the working directory<a class="headerlink" href="#shortening-the-working-directory" title="Link to this heading">¶</a></h2>
 <p>This is fine, but our <span class="target" id="index-3"></span><a class="reference internal" href="language.html#envvar-PWD"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">PWD</span></code></a> can be a bit long, and we are typically only interested in the last few directories. We can shorten this with the <a class="reference internal" href="cmds/prompt_pwd.html"><span class="doc">prompt_pwd</span></a> helper that will give us a shortened working directory:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_prompt</span>
-<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">prompt_pwd</span></code> takes options to control how much to shorten. For instance, if we want to display the last two directories, we’d use <code class="docutils literal notranslate"><span class="pre">prompt_pwd</span> <span class="pre">--full-length-dirs</span> <span class="pre">2</span></code>:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_prompt</span>
-<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="w"> </span><span class="no">--full-length-dirs</span><span class="w"> </span><span class="no">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="w"> </span><span class="no">--full-length-dirs</span><span class="w"> </span><span class="no">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -192,28 +192,28 @@ effect as:</p>
 </pre></div>
 </div>
 <p>And after that, you can set a string if it is not zero:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># Prompt status only if it&#39;s not 0</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># Prompt status only if it's not 0</span>
 <span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">stat</span>
 <span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="o">$last_status</span><span class="w"> </span><span class="no">-ne</span><span class="w"> </span><span class="no">0</span>
-<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">stat</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">red</span><span class="o">)</span><span class="s2">&quot;[</span><span class="o">$last_status</span><span class="s2">]&quot;</span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">stat</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">red</span><span class="o">)</span><span class="s2">"[</span><span class="o">$last_status</span><span class="s2">]"</span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
 <p>And to print it, we add it to our <code class="docutils literal notranslate"><span class="pre">string</span> <span class="pre">join</span></code>:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="o">$stat</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="o">$stat</span><span class="w"> </span><span class="s1">'&gt;'</span>
 </pre></div>
 </div>
 <p>If <code class="docutils literal notranslate"><span class="pre">$last_status</span></code> was 0, <code class="docutils literal notranslate"><span class="pre">$stat</span></code> is empty, and so it will simply disappear.</p>
 <p>So our entire prompt is now:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_prompt</span>
 <span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">last_status</span><span class="w"> </span><span class="o">$status</span>
-<span class="w">    </span><span class="c"># Prompt status only if it&#39;s not 0</span>
+<span class="w">    </span><span class="c"># Prompt status only if it's not 0</span>
 <span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">stat</span>
 <span class="w">    </span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="o">$last_status</span><span class="w"> </span><span class="no">-ne</span><span class="w"> </span><span class="no">0</span>
-<span class="w">        </span><span class="nf">set</span><span class="w"> </span><span class="no">stat</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">red</span><span class="o">)</span><span class="s2">&quot;[</span><span class="o">$last_status</span><span class="s2">]&quot;</span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span>
+<span class="w">        </span><span class="nf">set</span><span class="w"> </span><span class="no">stat</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">red</span><span class="o">)</span><span class="s2">"[</span><span class="o">$last_status</span><span class="s2">]"</span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span>
 <span class="w">    </span><span class="nf">end</span>
 
-<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="o">$stat</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="o">$stat</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -234,18 +234,18 @@ So you can use it to declutter your old prompts. For example if you want to see 
 <span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">last_status</span><span class="w"> </span><span class="o">$status</span>
 <span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">stat</span>
 <span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">pwd</span>
-<span class="w">    </span><span class="c"># Check if it&#39;s a transient or final prompt</span>
+<span class="w">    </span><span class="c"># Check if it's a transient or final prompt</span>
 <span class="w">    </span><span class="nf">if</span><span class="w"> </span><span class="nf">contains</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">--final-rendering</span><span class="w"> </span><span class="o">$argv</span>
 <span class="w">        </span><span class="nf">set</span><span class="w"> </span><span class="no">pwd</span><span class="w"> </span><span class="o">(</span><span class="nf">path</span><span class="w"> </span><span class="no">basename</span><span class="w"> </span><span class="o">$PWD)</span>
 <span class="w">    </span><span class="nf">else</span>
 <span class="w">        </span><span class="nf">set</span><span class="w"> </span><span class="no">pwd</span><span class="w"> </span><span class="o">(</span><span class="nf">prompt_pwd</span><span class="o">)</span>
-<span class="w">        </span><span class="c"># Prompt status only if it&#39;s not 0</span>
+<span class="w">        </span><span class="c"># Prompt status only if it's not 0</span>
 <span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="nf">test</span><span class="w"> </span><span class="o">$last_status</span><span class="w"> </span><span class="no">-ne</span><span class="w"> </span><span class="no">0</span>
-<span class="w">            </span><span class="nf">set</span><span class="w"> </span><span class="no">stat</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">red</span><span class="o">)</span><span class="s2">&quot;[</span><span class="o">$last_status</span><span class="s2">]&quot;</span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span>
+<span class="w">            </span><span class="nf">set</span><span class="w"> </span><span class="no">stat</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">red</span><span class="o">)</span><span class="s2">"[</span><span class="o">$last_status</span><span class="s2">]"</span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span>
 <span class="w">        </span><span class="nf">end</span>
 <span class="w">    </span><span class="nf">end</span>
 
-<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">$pwd</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="o">$stat</span><span class="w"> </span><span class="s1">&#39;&gt;&#39;</span>
+<span class="w">    </span><span class="nf">string</span><span class="w"> </span><span class="no">join</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">green</span><span class="o">)</span><span class="w"> </span><span class="o">$pwd</span><span class="w"> </span><span class="o">(</span><span class="nf">set_color</span><span class="w"> </span><span class="no">--reset</span><span class="o">)</span><span class="w"> </span><span class="o">$stat</span><span class="w"> </span><span class="s1">'&gt;'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -284,7 +284,7 @@ So you can use it to declutter your old prompts. For example if you want to see 
 </ul>
 <p>You can look at fish’s sample prompts for inspiration. Open up <a class="reference internal" href="cmds/fish_config.html"><span class="doc">fish_config</span></a>, find one you like and pick it. For example:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">fish_config</span><span class="w"> </span><span class="no">prompt</span><span class="w"> </span><span class="no">show</span><span class="w"> </span><span class="c"># &lt;- shows all the sample prompts</span>
-<span class="nf">fish_config</span><span class="w"> </span><span class="no">prompt</span><span class="w"> </span><span class="no">choose</span><span class="w"> </span><span class="no">disco</span><span class="w"> </span><span class="c"># &lt;- this picks the &quot;disco&quot; prompt for this session</span>
+<span class="nf">fish_config</span><span class="w"> </span><span class="no">prompt</span><span class="w"> </span><span class="no">choose</span><span class="w"> </span><span class="no">disco</span><span class="w"> </span><span class="c"># &lt;- this picks the "disco" prompt for this session</span>
 <span class="nf">funced</span><span class="w"> </span><span class="no">fish_prompt</span><span class="w"> </span><span class="c"># &lt;- opens fish_prompt in your editor, and reloads it once the editor exits</span>
 </pre></div>
 </div>
@@ -305,7 +305,7 @@ So you can use it to declutter your old prompts. For example if you want to see 
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
         <li class="nav-item nav-item-this"><a href="">Writing your own prompt</a></li>
@@ -340,7 +340,7 @@ So you can use it to declutter your old prompts. For example if you want to see 
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

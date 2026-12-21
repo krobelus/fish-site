@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>argparse - parse options passed to a fish script or function &#8212; fish-shell 4.9.3 documentation</title>
+    <title>argparse - parse options passed to a fish script or function &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -177,7 +177,7 @@ This will modify the parsing behaviour of unknown options depending on the value
 <span id="cmd-argparse-usage"></span><h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
 <p>To use this command, pass the option specifications (<strong>OPTION_SPEC</strong>), a mandatory <strong>--</strong>, and then the arguments to be parsed.</p>
 <p>A simple example:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;h/help&#39;</span><span class="w"> </span><span class="s1">&#39;n/name=&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">argparse</span><span class="w"> </span><span class="s1">'h/help'</span><span class="w"> </span><span class="s1">'n/name='</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span>
 <span class="o">or</span><span class="w"> </span><span class="nf">return</span>
 </pre></div>
 </div>
@@ -187,7 +187,7 @@ This will modify the parsing behaviour of unknown options depending on the value
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># Checking for _flag_h and _flag_help is equivalent</span>
 <span class="c"># We check if it has been given at least once</span>
 <span class="nf">if</span><span class="w"> </span><span class="nf">set</span><span class="w"> </span><span class="no">-ql</span><span class="w"> </span><span class="no">_flag_h</span>
-<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">&quot;Usage: my_function [-h | --help] [-n | --name=NAME]&quot;</span><span class="w"> </span><span class="p">&gt;&amp;2</span>
+<span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="s2">"Usage: my_function [-h | --help] [-n | --name=NAME]"</span><span class="w"> </span><span class="p">&gt;&amp;2</span>
 <span class="w">    </span><span class="nf">return</span><span class="w"> </span><span class="no">1</span>
 <span class="nf">end</span>
 
@@ -199,13 +199,13 @@ This will modify the parsing behaviour of unknown options depending on the value
 <p>Any characters in the flag name that are not valid in a variable name (like <code class="docutils literal notranslate"><span class="pre">-</span></code> dashes) will be replaced with underscores.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">--</span></code> argument is required. You do not have to include any option specifications or arguments after the <code class="docutils literal notranslate"><span class="pre">--</span></code> but you must include the <code class="docutils literal notranslate"><span class="pre">--</span></code>. For example, this is acceptable:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">argv</span><span class="w"> </span><span class="no">foo</span>
-<span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;h/help&#39;</span><span class="w"> </span><span class="s1">&#39;n/name&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span>
+<span class="nf">argparse</span><span class="w"> </span><span class="s1">'h/help'</span><span class="w"> </span><span class="s1">'n/name'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span>
 <span class="nf">argparse</span><span class="w"> </span><span class="no">--min-args=1</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span>
 </pre></div>
 </div>
 <p>But this is not:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">argv</span>
-<span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;h/help&#39;</span><span class="w"> </span><span class="s1">&#39;n/name&#39;</span><span class="w"> </span><span class="o">$argv</span>
+<span class="nf">argparse</span><span class="w"> </span><span class="s1">'h/help'</span><span class="w"> </span><span class="s1">'n/name'</span><span class="w"> </span><span class="o">$argv</span>
 </pre></div>
 </div>
 <p>The first <code class="docutils literal notranslate"><span class="pre">--</span></code> seen is what allows the <code class="docutils literal notranslate"><span class="pre">argparse</span></code> command to reliably separate the option specifications and options to <code class="docutils literal notranslate"><span class="pre">argparse</span></code> itself (like <code class="docutils literal notranslate"><span class="pre">--move-unknown</span></code>) from the command arguments, so it is required.</p>
@@ -265,19 +265,19 @@ This will modify the parsing behaviour of unknown options depending on the value
 </div>
 <p>but not if used like:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">cmd</span><span class="w"> </span><span class="no">--flag</span><span class="w"> </span><span class="no">value</span>
-<span class="c"># &quot;value&quot; here will be used as a positional argument</span>
-<span class="c"># and &quot;--flag&quot; won&#39;t have an argument.</span>
+<span class="c"># "value" here will be used as a positional argument</span>
+<span class="c"># and "--flag" won't have an argument.</span>
 </pre></div>
 </div>
 <p>If this weren’t the case, using an option without an optional argument would be difficult if you also wanted to use positional arguments.</p>
 <p>For example:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">grep</span><span class="w"> </span><span class="no">--color</span><span class="w"> </span><span class="no">auto</span>
-<span class="c"># Here &quot;auto&quot; will be used as the search string,</span>
-<span class="c"># &quot;color&quot; will not have an argument and will fall back to the default,</span>
+<span class="c"># Here "auto" will be used as the search string,</span>
+<span class="c"># "color" will not have an argument and will fall back to the default,</span>
 <span class="c"># which also *happens to be* auto.</span>
 <span class="nf">grep</span><span class="w"> </span><span class="no">--color</span><span class="w"> </span><span class="no">always</span>
-<span class="c"># Here grep will still only use color &quot;auto&quot;matically</span>
-<span class="c"># and search for the string &quot;always&quot;.</span>
+<span class="c"># Here grep will still only use color "auto"matically</span>
+<span class="c"># and search for the string "always".</span>
 </pre></div>
 </div>
 <p>This isn’t specific to argparse but common to all things using <code class="docutils literal notranslate"><span class="pre">getopt(3)</span></code> (if they have optional arguments at all). That <code class="docutils literal notranslate"><span class="pre">grep</span></code> example is how GNU grep actually behaves.</p>
@@ -295,13 +295,13 @@ This will modify the parsing behaviour of unknown options depending on the value
 <p>fish ships with a <code class="docutils literal notranslate"><span class="pre">_validate_int</span></code> function that accepts a <code class="docutils literal notranslate"><span class="pre">--min</span></code> and <code class="docutils literal notranslate"><span class="pre">--max</span></code> flag. Let’s say your command accepts a <code class="docutils literal notranslate"><span class="pre">-m</span></code> or <code class="docutils literal notranslate"><span class="pre">--max</span></code> flag and the minimum allowable value is zero and the maximum is 5. You would define the option like this: <code class="docutils literal notranslate"><span class="pre">m/max=!_validate_int</span> <span class="pre">--min</span> <span class="pre">0</span> <span class="pre">--max</span> <span class="pre">5</span></code>. The default if you call <code class="docutils literal notranslate"><span class="pre">_validate_int</span></code> without those flags is to check that the value is a valid integer with no limits on the min or max value allowed.</p>
 <p>Here are some examples of flag validations:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># validate that a path is a directory</span>
-<span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;p/path=!test -d &quot;$_flag_value&quot;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">--path</span><span class="w"> </span><span class="o">$__fish_config_dir</span>
+<span class="nf">argparse</span><span class="w"> </span><span class="s1">'p/path=!test -d "$_flag_value"'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">--path</span><span class="w"> </span><span class="o">$__fish_config_dir</span>
 <span class="c"># validate that a function does not exist</span>
-<span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;f/func=!not functions -q &quot;$_flag_value&quot;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">-f</span><span class="w"> </span><span class="no">alias</span>
+<span class="nf">argparse</span><span class="w"> </span><span class="s1">'f/func=!not functions -q "$_flag_value"'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">-f</span><span class="w"> </span><span class="no">alias</span>
 <span class="c"># validate that a string matches a regex</span>
-<span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;c/color=!string match -rq </span><span class="se">\&#39;</span><span class="s2">^#?[0-9a-fA-F]{6}$</span><span class="se">\&#39;</span><span class="s2"> &quot;$_flag_value&quot;&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">-c</span><span class="w"> </span><span class="s1">&#39;c0ffee&#39;</span>
+<span class="nf">argparse</span><span class="w"> </span><span class="s1">'c/color=!string match -rq </span><span class="se">\'</span><span class="s2">^#?[0-9a-fA-F]{6}$</span><span class="se">\'</span><span class="s2"> "$_flag_value"'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">-c</span><span class="w"> </span><span class="s1">'c0ffee'</span>
 <span class="c"># validate with a validator function</span>
-<span class="nf">argparse</span><span class="w"> </span><span class="s1">&#39;n/num=!_validate_int --min 0 --max 99&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">--num</span><span class="w"> </span><span class="no">42</span>
+<span class="nf">argparse</span><span class="w"> </span><span class="s1">'n/num=!_validate_int --min 0 --max 99'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="no">--num</span><span class="w"> </span><span class="no">42</span>
 </pre></div>
 </div>
 </section>
@@ -355,7 +355,7 @@ In this case you only need to give the short or long flag, not the full option s
 <span class="c"># ...</span>
 
 <span class="c"># Check for --dry-run.</span>
-<span class="c"># The &quot;-&quot; has been replaced with a &quot;_&quot; because</span>
+<span class="c"># The "-" has been replaced with a "_" because</span>
 <span class="c"># it is not valid in a variable name</span>
 <span class="o">not</span><span class="w"> </span><span class="nf">set</span><span class="w"> </span><span class="no">-ql</span><span class="w"> </span><span class="no">_flag_dry_run</span>
 <span class="o">and</span><span class="w"> </span><span class="nf">set</span><span class="w"> </span><span class="o">$var</span><span class="w"> </span><span class="o">$result</span>
@@ -367,15 +367,15 @@ In this case you only need to give the short or long flag, not the full option s
 <span class="w">    </span><span class="c"># (we will forward it verbatim).</span>
 <span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">opt_spec</span><span class="w"> </span><span class="no">n/lines=</span>
 <span class="w">    </span><span class="c"># --qwords is a new option, but --bytes is an existing one which we will modify below</span>
-<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-a</span><span class="w"> </span><span class="no">opt_spec</span><span class="w"> </span><span class="s2">&quot;qwords=&amp;&quot;</span><span class="w"> </span><span class="s2">&quot;c/bytes=&amp;&quot;</span>
+<span class="w">    </span><span class="nf">set</span><span class="w"> </span><span class="no">-a</span><span class="w"> </span><span class="no">opt_spec</span><span class="w"> </span><span class="s2">"qwords=&amp;"</span><span class="w"> </span><span class="s2">"c/bytes=&amp;"</span>
 <span class="w">    </span><span class="nf">argparse</span><span class="w"> </span><span class="no">--strict-longopts</span><span class="w"> </span><span class="no">--move-unknown</span><span class="w"> </span><span class="no">--unknown-arguments=none</span><span class="w"> </span><span class="o">$opt_spec</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nf">return</span>
 <span class="w">    </span><span class="nf">if</span><span class="w"> </span><span class="nf">set</span><span class="w"> </span><span class="no">-q</span><span class="w"> </span><span class="no">_flag_qwords</span>
 <span class="w">        </span><span class="c"># --qwords allows specifying the size in multiples of 8 bytes</span>
 <span class="w">        </span><span class="nf">set</span><span class="w"> </span><span class="no">-a</span><span class="w"> </span><span class="no">argv_opts</span><span class="w"> </span><span class="no">--bytes=</span><span class="o">(</span><span class="nf">math</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$_flag_qwords</span><span class="w"> </span><span class="se">\*</span><span class="w"> </span><span class="no">8</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nf">return</span><span class="o">)</span>
 <span class="w">    </span><span class="nf">else</span><span class="w"> </span><span class="nf">if</span><span class="w"> </span><span class="nf">set</span><span class="w"> </span><span class="no">-q</span><span class="w"> </span><span class="no">_flag_bytes</span>
-<span class="w">        </span><span class="c"># Allows using a &#39;q&#39; suffix, e.g. --bytes=4q to mean 4*8 bytes.</span>
-<span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s1">&#39;q$&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$_flag_bytes</span>
-<span class="w">            </span><span class="nf">set</span><span class="w"> </span><span class="no">-a</span><span class="w"> </span><span class="no">argv_opts</span><span class="w"> </span><span class="no">--bytes=</span><span class="o">(</span><span class="nf">math</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">string</span><span class="w"> </span><span class="no">replace</span><span class="w"> </span><span class="no">-r</span><span class="w"> </span><span class="s1">&#39;q$&#39;</span><span class="w"> </span><span class="s1">&#39;*8&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$_flag_bytes)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nf">return</span><span class="o">)</span>
+<span class="w">        </span><span class="c"># Allows using a 'q' suffix, e.g. --bytes=4q to mean 4*8 bytes.</span>
+<span class="w">        </span><span class="nf">if</span><span class="w"> </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s1">'q$'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$_flag_bytes</span>
+<span class="w">            </span><span class="nf">set</span><span class="w"> </span><span class="no">-a</span><span class="w"> </span><span class="no">argv_opts</span><span class="w"> </span><span class="no">--bytes=</span><span class="o">(</span><span class="nf">math</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">string</span><span class="w"> </span><span class="no">replace</span><span class="w"> </span><span class="no">-r</span><span class="w"> </span><span class="s1">'q$'</span><span class="w"> </span><span class="s1">'*8'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$_flag_bytes)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nf">return</span><span class="o">)</span>
 <span class="w">        </span><span class="nf">else</span>
 <span class="w">            </span><span class="c"># Keep the users setting</span>
 <span class="w">            </span><span class="nf">set</span><span class="w"> </span><span class="no">-a</span><span class="w"> </span><span class="no">argv_opts</span><span class="w"> </span><span class="no">--bytes=</span><span class="o">$_flag_bytes</span>
@@ -413,7 +413,7 @@ In this case you only need to give the short or long flag, not the full option s
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -449,7 +449,7 @@ In this case you only need to give the short or long flag, not the full option s
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

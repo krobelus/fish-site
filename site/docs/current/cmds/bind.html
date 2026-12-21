@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>bind - handle fish key bindings &#8212; fish-shell 4.9.3 documentation</title>
+    <title>bind - handle fish key bindings &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -406,7 +406,7 @@ or if at the end of the commandline, accept one word from the current autosugges
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">get-key</span></code></dt><dd><p>sets <span class="target" id="index-0"></span><code class="xref std std-envvar docutils literal notranslate"><span class="pre">fish_key</span></code> to the key that was pressed to trigger this binding. Example use:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">for</span><span class="w"> </span><span class="no">i</span><span class="w"> </span><span class="nf">in</span><span class="w"> </span><span class="o">(</span><span class="nf">seq</span><span class="w"> </span><span class="no">0</span><span class="w"> </span><span class="no">9</span><span class="o">)</span>
-<span class="w">    </span><span class="nf">bind</span><span class="w"> </span><span class="o">$i</span><span class="w"> </span><span class="no">get-key</span><span class="w"> </span><span class="s1">&#39;commandline -i &quot;#$fish_key&quot;&#39;</span><span class="w"> </span><span class="s1">&#39;set -eg fish_key&#39;</span>
+<span class="w">    </span><span class="nf">bind</span><span class="w"> </span><span class="o">$i</span><span class="w"> </span><span class="no">get-key</span><span class="w"> </span><span class="s1">'commandline -i "#$fish_key"'</span><span class="w"> </span><span class="s1">'set -eg fish_key'</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -415,9 +415,9 @@ or if at the end of the commandline, accept one word from the current autosugges
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">swap-selection-start-stop</span></code></dt><dd><p>go to the other end of the highlighted text without changing the selection</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">transpose-chars</span></code></dt><dd><p>transpose two characters to the left of the cursor</p>
+<dt><code class="docutils literal notranslate"><span class="pre">transpose-chars</span></code></dt><dd><p>swap the current character with the previous one</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">transpose-words</span></code></dt><dd><p>transpose two words to the left of the cursor</p>
+<dt><code class="docutils literal notranslate"><span class="pre">transpose-words</span></code></dt><dd><p>swap the current word with the previous one</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">togglecase-char</span></code></dt><dd><p>toggle the capitalisation (case) of the character under the cursor</p>
 </dd>
@@ -460,7 +460,7 @@ or if at the end of the commandline, accept one word from the current autosugges
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
 <p>Exit the shell when <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">d</kbd> is pressed:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">ctrl-d</span><span class="w"> </span><span class="s1">&#39;exit&#39;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">ctrl-d</span><span class="w"> </span><span class="s1">'exit'</span>
 </pre></div>
 </div>
 <p>Perform a history search when <kbd class="kbd docutils literal notranslate">pageup</kbd> is pressed:</p>
@@ -473,25 +473,25 @@ or if at the end of the commandline, accept one word from the current autosugges
 </pre></div>
 </div>
 <p>Launch <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code> and repaint the commandline afterwards when <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">g</kbd> is pressed:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">ctrl-g</span><span class="w"> </span><span class="s1">&#39;git diff&#39;</span><span class="w"> </span><span class="no">repaint</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">ctrl-g</span><span class="w"> </span><span class="s1">'git diff'</span><span class="w"> </span><span class="no">repaint</span>
 </pre></div>
 </div>
 <p>Swap <kbd class="kbd docutils literal notranslate">tab</kbd> and <kbd class="kbd docutils literal notranslate">shift</kbd>-<kbd class="kbd docutils literal notranslate">tab</kbd>, making tab focus the search field.
 But if the search field is already active, keep the behavior (<kbd class="kbd docutils literal notranslate">tab</kbd> cycles forward, <kbd class="kbd docutils literal notranslate">shift</kbd>-<kbd class="kbd docutils literal notranslate">tab</kbd> backward).:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">tab</span><span class="w"> </span><span class="s1">&#39;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">tab</span><span class="w"> </span><span class="s1">'</span>
 <span class="s1">    if commandline --search-field &gt;/dev/null</span>
 <span class="s1">        commandline -f complete</span>
 <span class="s1">    else</span>
 <span class="s1">        commandline -f complete-and-search</span>
 <span class="s1">    end</span>
-<span class="s1">&#39;</span>
-<span class="nf">bind</span><span class="w"> </span><span class="no">shift-tab</span><span class="w"> </span><span class="s1">&#39;</span>
+<span class="s1">'</span>
+<span class="nf">bind</span><span class="w"> </span><span class="no">shift-tab</span><span class="w"> </span><span class="s1">'</span>
 <span class="s1">    if commandline --search-field &gt;/dev/null</span>
 <span class="s1">        commandline -f complete-and-search</span>
 <span class="s1">    else</span>
 <span class="s1">        commandline -f complete</span>
 <span class="s1">    end</span>
-<span class="s1">&#39;</span>
+<span class="s1">'</span>
 </pre></div>
 </div>
 </section>
@@ -511,7 +511,7 @@ But if the search field is already active, keep the behavior (<kbd class="kbd do
 <span id="cmd-bind-escape"></span><h2>Key timeout<a class="headerlink" href="#key-timeout" title="Link to this heading">¶</a></h2>
 <p>When you’ve bound a sequence of multiple characters, there is always the possibility that fish has only seen a part of it, and then it needs to disambiguate between the full sequence and part of it.</p>
 <p>For example:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">j,k</span><span class="w"> </span><span class="s1">&#39;commandline -i foo&#39;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">j,k</span><span class="w"> </span><span class="s1">'commandline -i foo'</span>
 <span class="c"># or `bind jk`</span>
 </pre></div>
 </div>
@@ -536,7 +536,7 @@ But if the search field is already active, keep the behavior (<kbd class="kbd do
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -572,7 +572,7 @@ But if the search field is already active, keep the behavior (<kbd class="kbd do
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

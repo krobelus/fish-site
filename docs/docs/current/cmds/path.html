@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>path - manipulate and check paths &#8212; fish-shell 4.9.3 documentation</title>
+    <title>path - manipulate and check paths &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -256,7 +256,7 @@
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">extension</span><span class="w"> </span><span class="o">~</span><span class="no">/.config.</span>
 <span class="go">.</span>
 
-<span class="gp">&gt;_ </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">path</span><span class="w"> </span><span class="o">(</span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">./foo.mp4</span><span class="o">)</span>
+<span class="gp">&gt;_ </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">path</span><span class="w"> </span><span class="o">(</span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">./foo.mp4</span><span class="o">)</span>
 <span class="gp">&gt;_ </span><span class="nf">set</span><span class="w"> </span><span class="no">-l</span><span class="w"> </span><span class="no">extension</span><span class="w"> </span><span class="o">(</span><span class="nf">path</span><span class="w"> </span><span class="no">extension</span><span class="w"> </span><span class="no">./foo.mp4</span><span class="o">)</span>
 <span class="gp">&gt; </span><span class="nf">echo</span><span class="w"> </span><span class="o">$path$extension</span>
 <span class="go"># reconstructs the original path again.</span>
@@ -307,8 +307,8 @@
 <span class="go">/home/me</span>
 
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">filter</span><span class="w"> </span><span class="no">-fdxw</span><span class="w"> </span><span class="no">/usr/bin/fish</span><span class="w"> </span><span class="no">/home/me</span>
-<span class="go"># This is the same as above: &quot;-f&quot; is &quot;--type=file&quot;, &quot;-d&quot; is &quot;--type=dir&quot;,</span>
-<span class="go"># &quot;-x&quot; is short for &quot;--perm=exec&quot; and &quot;-w&quot; short for &quot;--perm=write&quot;!</span>
+<span class="go"># This is the same as above: "-f" is "--type=file", "-d" is "--type=dir",</span>
+<span class="go"># "-x" is short for "--perm=exec" and "-w" short for "--perm=write"!</span>
 <span class="go">/home/me</span>
 
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">filter</span><span class="w"> </span><span class="no">-fx</span><span class="w"> </span><span class="o">$PATH</span><span class="no">/</span><span class="o">*</span>
@@ -382,11 +382,11 @@
 <section id="id6">
 <h3>Examples<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">normalize</span><span class="w"> </span><span class="no">/usr/bin//../../etc/fish</span>
-<span class="go"># The &quot;//&quot; is squashed and the &quot;..&quot; components neutralize the components before</span>
+<span class="go"># The "//" is squashed and the ".." components neutralize the components before</span>
 <span class="go">/etc/fish</span>
 
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">normalize</span><span class="w"> </span><span class="no">/bin//bash</span>
-<span class="go"># The &quot;//&quot; is squashed, but /bin isn&#39;t resolved even if your system links it to /usr/bin.</span>
+<span class="go"># The "//" is squashed, but /bin isn't resolved even if your system links it to /usr/bin.</span>
 <span class="go">/bin/bash</span>
 
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">normalize</span><span class="w"> </span><span class="no">./my/subdirs/../sub2</span>
@@ -410,12 +410,12 @@
 <section id="id7">
 <h3>Examples<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">resolve</span><span class="w"> </span><span class="no">/bin//sh</span>
-<span class="go"># The &quot;//&quot; is squashed, and /bin is resolved if your system links it to /usr/bin.</span>
+<span class="go"># The "//" is squashed, and /bin is resolved if your system links it to /usr/bin.</span>
 <span class="go"># sh here is bash (this is common on linux systems)</span>
 <span class="go">/usr/bin/bash</span>
 
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">resolve</span><span class="w"> </span><span class="no">/bin/foo///bar/../baz</span>
-<span class="go"># Assuming /bin exists and is a symlink to /usr/bin, but /bin/foo doesn&#39;t.</span>
+<span class="go"># Assuming /bin exists and is a symlink to /usr/bin, but /bin/foo doesn't.</span>
 <span class="go"># This resolves the /bin/ and normalizes the nonexistent rest:</span>
 <span class="go">/usr/bin/foo/baz</span>
 </pre></div>
@@ -440,16 +440,16 @@
 <span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="no">.mp4</span><span class="w"> </span><span class="no">./foo.wmv</span>
 <span class="go">./foo.mp4</span>
 
-<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="no">../banana</span>
+<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="no">../banana</span>
 <span class="go">../banana</span>
 
-<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="o">~</span><span class="no">/.config</span>
+<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">~</span><span class="no">/.config</span>
 <span class="go">/home/alfa/.config</span>
 
-<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="o">~</span><span class="no">/.config.d</span>
+<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">~</span><span class="no">/.config.d</span>
 <span class="go">/home/alfa/.config</span>
 
-<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="o">~</span><span class="no">/.config.</span>
+<span class="gp">&gt;_ </span><span class="nf">path</span><span class="w"> </span><span class="no">change-extension</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">~</span><span class="no">/.config.</span>
 <span class="go">/home/alfa/.config</span>
 </pre></div>
 </div>
@@ -522,7 +522,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -558,7 +558,7 @@
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

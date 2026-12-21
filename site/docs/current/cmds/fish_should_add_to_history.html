@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>fish_should_add_to_history - decide whether a command should be added to the history &#8212; fish-shell 4.9.3 documentation</title>
+    <title>fish_should_add_to_history - decide whether a command should be added to the history &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -128,7 +128,7 @@
 <p>A simple example:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_should_add_to_history</span>
 <span class="w">    </span><span class="nf">for</span><span class="w"> </span><span class="no">cmd</span><span class="w"> </span><span class="nf">in</span><span class="w"> </span><span class="no">vault</span><span class="w"> </span><span class="no">mysql</span><span class="w"> </span><span class="no">ls</span>
-<span class="w">         </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s2">&quot;^</span><span class="o">$cmd</span><span class="s2">&quot;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span><span class="p">;</span><span class="w"> </span><span class="o">and</span><span class="w"> </span><span class="nf">return</span><span class="w"> </span><span class="no">1</span>
+<span class="w">         </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s2">"^</span><span class="o">$cmd</span><span class="s2">"</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv</span><span class="p">;</span><span class="w"> </span><span class="o">and</span><span class="w"> </span><span class="nf">return</span><span class="w"> </span><span class="no">1</span>
 <span class="w">    </span><span class="nf">end</span>
 <span class="w">    </span><span class="nf">return</span><span class="w"> </span><span class="no">0</span>
 <span class="nf">end</span>
@@ -136,9 +136,9 @@
 </div>
 <p>This refuses to store any immediate “vault”, “mysql” or “ls” calls. Commands starting with space would be stored.</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_should_add_to_history</span>
-<span class="w">    </span><span class="c"># I don&#39;t want `git pull`s in my history when I&#39;m in a specific repository</span>
-<span class="w">    </span><span class="nf">if</span><span class="w"> </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s1">&#39;^git pull&#39;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="s2">&quot;</span><span class="o">$argv</span><span class="s2">&quot;</span>
-<span class="w">    </span><span class="o">and</span><span class="w"> </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s2">&quot;^/home/me/my-secret-project/&quot;</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">pwd</span><span class="w"> </span><span class="no">-P</span><span class="o">)</span>
+<span class="w">    </span><span class="c"># I don't want `git pull`s in my history when I'm in a specific repository</span>
+<span class="w">    </span><span class="nf">if</span><span class="w"> </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s1">'^git pull'</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="s2">"</span><span class="o">$argv</span><span class="s2">"</span>
+<span class="w">    </span><span class="o">and</span><span class="w"> </span><span class="nf">string</span><span class="w"> </span><span class="no">match</span><span class="w"> </span><span class="no">-qr</span><span class="w"> </span><span class="s2">"^/home/me/my-secret-project/"</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">(</span><span class="nf">pwd</span><span class="w"> </span><span class="no">-P</span><span class="o">)</span>
 <span class="w">        </span><span class="nf">return</span><span class="w"> </span><span class="no">1</span>
 <span class="w">    </span><span class="nf">end</span>
 
@@ -163,7 +163,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -199,7 +199,7 @@
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

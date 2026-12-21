@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>return - stop the current inner function &#8212; fish-shell 4.9.3 documentation</title>
+    <title>return - stop the current inner function &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -91,6 +91,7 @@
 <li><a class="reference internal" href="#">return - stop the current inner function</a><ul>
 <li><a class="reference internal" href="#synopsis">Synopsis</a></li>
 <li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#exit-status">Exit status</a></li>
 <li><a class="reference internal" href="#example">Example</a></li>
 </ul>
 </li>
@@ -113,13 +114,15 @@
 </section>
 <section id="description">
 <h2>Description<a class="headerlink" href="#description" title="Link to this heading">¶</a></h2>
-<p><strong class="program">return</strong> halts a currently running function.
-The exit status is set to <em>N</em> if it is given.
-If <strong class="program">return</strong> is invoked outside of a function or dot script it is equivalent to exit.</p>
+<p><strong class="program">return</strong> halts a currently running function.</p>
 <p>It is often added inside of a conditional block such as an <a class="reference internal" href="if.html"><span class="doc">if</span></a> statement or a <a class="reference internal" href="switch.html"><span class="doc">switch</span></a> statement to conditionally stop the executing function and return to the caller; it can also be used to specify the exit status of a function.</p>
-<p>If at the top level of a script, it exits with the given status, like <a class="reference internal" href="exit.html"><span class="doc">exit</span></a>.
-If at the top level in an interactive session, it will set <span class="target" id="index-0"></span><a class="reference internal" href="../language.html#envvar-status"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">status</span></code></a>, but not exit the shell.</p>
+<p>If invoked outside of a function by a non-interactive shell, or inside <a class="reference internal" href="source.html"><span class="doc">source</span></a>, it is equivalent to <a class="reference internal" href="exit.html"><span class="doc">exit</span></a>, meaning it it will stop execution of the current script.</p>
+<p>If invoked outside of a function by an interactive shell shell, execution will continue as normal.</p>
 <p>The <strong>-h</strong> or <strong>--help</strong> option displays help about using this command.</p>
+</section>
+<section id="exit-status">
+<h2>Exit status<a class="headerlink" href="#exit-status" title="Link to this heading">¶</a></h2>
+<p><em>N</em> if given, the previous exit status (<span class="target" id="index-0"></span><a class="reference internal" href="../language.html#envvar-status"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">status</span></code></a>) otherwise.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading">¶</a></h2>
@@ -146,7 +149,7 @@ If at the top level in an interactive session, it will set <span class="target" 
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -182,7 +185,7 @@ If at the top level in an interactive session, it will set <span class="target" 
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

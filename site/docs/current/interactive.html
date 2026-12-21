@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Interactive use &#8212; fish-shell 4.9.3 documentation</title>
+    <title>Interactive use &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="_static/pydoctheme.css?v=f89b4716" />
-    <script src="_static/documentation_options.js?v=07525500"></script>
+    <script src="_static/documentation_options.js?v=27e24ea9"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
         <li class="nav-item nav-item-this"><a href="">Interactive use</a></li>
@@ -120,7 +120,7 @@
 </li>
 <li><a class="reference internal" href="#private-mode">Private mode</a></li>
 <li><a class="reference internal" href="#navigating-directories">Navigating directories</a><ul>
-<li><a class="reference internal" href="#id16">Directory history</a></li>
+<li><a class="reference internal" href="#id17">Directory history</a></li>
 <li><a class="reference internal" href="#directory-stack">Directory stack</a></li>
 </ul>
 </li>
@@ -186,7 +186,7 @@
 Running just <code class="docutils literal notranslate"><span class="pre">fish_config</span></code> opens a browser interface, or you can use <code class="docutils literal notranslate"><span class="pre">fish_config</span> <span class="pre">theme</span></code> from fish:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># disable nearly all coloring</span>
 <span class="nf">fish_config</span><span class="w"> </span><span class="no">theme</span><span class="w"> </span><span class="no">choose</span><span class="w"> </span><span class="no">none</span>
-<span class="c"># restore fish&#39;s default theme</span>
+<span class="c"># restore fish's default theme</span>
 <span class="nf">fish_config</span><span class="w"> </span><span class="no">theme</span><span class="w"> </span><span class="no">choose</span><span class="w"> </span><span class="no">default</span>
 </pre></div>
 </div>
@@ -448,8 +448,7 @@ fish usually tries <code class="docutils literal notranslate"><span class="pre">
 <li><p><code class="docutils literal notranslate"><span class="pre">$fish_color_builtin</span></code> and <code class="docutils literal notranslate"><span class="pre">$fish_color_function</span></code>, where they try <code class="docutils literal notranslate"><span class="pre">$fish_color_command</span></code> first.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">$fish_color_keyword</span></code>, where it tries <code class="docutils literal notranslate"><span class="pre">$fish_color_command</span></code> first.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">$fish_color_option</span></code>, where it tries <code class="docutils literal notranslate"><span class="pre">$fish_color_param</span></code> first.</p></li>
-<li><p>For <code class="docutils literal notranslate"><span class="pre">$fish_color_valid_path</span></code>, if that doesn’t have a color, but only modifiers, it adds those to the color that would otherwise be used,
-like <code class="docutils literal notranslate"><span class="pre">$fish_color_param</span></code>. But if valid paths have a color, it uses that and adds in modifiers from the other color.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$fish_color_valid_path</span></code> where the effective color is the union of <code class="docutils literal notranslate"><span class="pre">$fish_color_param</span></code> and <code class="docutils literal notranslate"><span class="pre">$fish_color_valid_path</span></code>.</p></li>
 </ul>
 </section>
 <section id="pager-color-variables">
@@ -595,7 +594,7 @@ like <code class="docutils literal notranslate"><span class="pre">$fish_color_pa
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">multicd</span>
 <span class="w">    </span><span class="nf">echo</span><span class="w"> </span><span class="no">cd</span><span class="w"> </span><span class="o">(</span><span class="nf">string</span><span class="w"> </span><span class="no">repeat</span><span class="w"> </span><span class="no">-n</span><span class="w"> </span><span class="o">(</span><span class="nf">math</span><span class="w"> </span><span class="o">(</span><span class="nf">string</span><span class="w"> </span><span class="no">length</span><span class="w"> </span><span class="no">--</span><span class="w"> </span><span class="o">$argv[</span><span class="no">1</span><span class="o">])</span><span class="w"> </span><span class="no">-</span><span class="w"> </span><span class="no">1</span><span class="o">)</span><span class="w"> </span><span class="no">../</span><span class="o">)</span>
 <span class="nf">end</span>
-<span class="nf">abbr</span><span class="w"> </span><span class="no">--add</span><span class="w"> </span><span class="no">dotdot</span><span class="w"> </span><span class="no">--regex</span><span class="w"> </span><span class="s1">&#39;^\.\.+$&#39;</span><span class="w"> </span><span class="no">--function</span><span class="w"> </span><span class="no">multicd</span>
+<span class="nf">abbr</span><span class="w"> </span><span class="no">--add</span><span class="w"> </span><span class="no">dotdot</span><span class="w"> </span><span class="no">--regex</span><span class="w"> </span><span class="s1">'^\.\.+$'</span><span class="w"> </span><span class="no">--function</span><span class="w"> </span><span class="no">multicd</span>
 </pre></div>
 </div>
 <p>Now, <code class="docutils literal notranslate"><span class="pre">..</span></code> transforms to <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">../</span></code>, while <code class="docutils literal notranslate"><span class="pre">...</span></code> turns into <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">../../</span></code> and <code class="docutils literal notranslate"><span class="pre">....</span></code> expands to <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">../../../</span></code>.</p>
@@ -634,12 +633,12 @@ For <a class="reference internal" href="#vi-mode"><span class="std std-ref">vi m
 </pre></div>
 </div>
 <p>or you can set it <a class="reference internal" href="language.html#variables-scope"><span class="std std-ref">globally</span></a> in <a class="reference internal" href="language.html#configuration"><span class="std std-ref">config.fish</span></a>:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">set</span><span class="w"> </span><span class="no">-g</span><span class="w"> </span><span class="no">fish_greeting</span><span class="w"> </span><span class="s1">&#39;Hey, stranger!&#39;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">set</span><span class="w"> </span><span class="no">-g</span><span class="w"> </span><span class="no">fish_greeting</span><span class="w"> </span><span class="s1">'Hey, stranger!'</span>
 </pre></div>
 </div>
 <p>or you can script it by changing the function:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_greeting</span>
-<span class="w">    </span><span class="nf">random</span><span class="w"> </span><span class="no">choice</span><span class="w"> </span><span class="s2">&quot;Hello!&quot;</span><span class="w"> </span><span class="s2">&quot;Hi&quot;</span><span class="w"> </span><span class="s2">&quot;G&#39;day&quot;</span><span class="w"> </span><span class="s2">&quot;Howdy&quot;</span>
+<span class="w">    </span><span class="nf">random</span><span class="w"> </span><span class="no">choice</span><span class="w"> </span><span class="s2">"Hello!"</span><span class="w"> </span><span class="s2">"Hi"</span><span class="w"> </span><span class="s2">"G'day"</span><span class="w"> </span><span class="s2">"Howdy"</span>
 <span class="nf">end</span>
 </pre></div>
 </div>
@@ -667,7 +666,7 @@ It is executed before and after a command and the output is used as a titlebar m
 <p>The fish editor features copy and paste, a <a class="reference internal" href="#history-search"><span class="std std-ref">searchable history</span></a> and many editor functions that can be bound to special keyboard shortcuts.</p>
 <p>Like bash and other shells, fish includes two sets of keyboard shortcuts (or key bindings): one inspired by the Emacs text editor, and one by the vi text editor. The default editing mode is Emacs. You can switch to vi mode by running <a class="reference internal" href="cmds/fish_vi_key_bindings.html"><span class="doc">fish_vi_key_bindings</span></a> and switch back with <a class="reference internal" href="cmds/fish_default_key_bindings.html"><span class="doc">fish_default_key_bindings</span></a>. You can also make your own key bindings by creating a function and setting the <code class="docutils literal notranslate"><span class="pre">fish_key_bindings</span></code> variable to its name. For example:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_hybrid_key_bindings</span><span class="w"> </span><span class="no">--description</span><span class="nv"> \</span>
-<span class="s2">&quot;Vi-style bindings that inherit emacs-style bindings in all modes&quot;</span>
+<span class="s2">"Vi-style bindings that inherit emacs-style bindings in all modes"</span>
 <span class="w">    </span><span class="nf">for</span><span class="w"> </span><span class="no">mode</span><span class="w"> </span><span class="nf">in</span><span class="w"> </span><span class="no">default</span><span class="w"> </span><span class="no">insert</span><span class="w"> </span><span class="no">visual</span>
 <span class="w">        </span><span class="nf">fish_default_key_bindings</span><span class="w"> </span><span class="no">-M</span><span class="w"> </span><span class="o">$mode</span>
 <span class="w">    </span><span class="nf">end</span>
@@ -744,24 +743,11 @@ then clears and repaints the screen.</p></li>
 <section id="vi-mode-commands">
 <span id="vi-mode"></span><h3>Vi mode commands<a class="headerlink" href="#vi-mode-commands" title="Link to this heading">¶</a></h3>
 <p>Vi mode allows for the use of vi-like commands at the prompt. Initially, <a class="reference internal" href="#vi-mode-insert"><span class="std std-ref">insert mode</span></a> is active. <kbd class="kbd docutils literal notranslate">escape</kbd> enters <a class="reference internal" href="#vi-mode-command"><span class="std std-ref">command mode</span></a>. The commands available in command, insert and visual mode are described below. Vi mode shares <a class="reference internal" href="#shared-binds"><span class="std std-ref">some bindings</span></a> with <a class="reference internal" href="#emacs-mode"><span class="std std-ref">Emacs mode</span></a>.</p>
-<p>To enable vi mode, use <a class="reference internal" href="cmds/fish_vi_key_bindings.html"><span class="doc">fish_vi_key_bindings</span></a>.
-It is also possible to add all Emacs mode bindings to vi mode by using something like:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">function</span><span class="w"> </span><span class="no">fish_user_key_bindings</span>
-<span class="w">    </span><span class="c"># Execute this once per mode that emacs bindings should be used in</span>
-<span class="w">    </span><span class="nf">fish_default_key_bindings</span><span class="w"> </span><span class="no">-M</span><span class="w"> </span><span class="no">insert</span>
-
-<span class="w">    </span><span class="c"># Then execute the vi-bindings so they take precedence when there&#39;s a conflict.</span>
-<span class="w">    </span><span class="c"># Without --no-erase fish_vi_key_bindings will default to</span>
-<span class="w">    </span><span class="c"># resetting all bindings.</span>
-<span class="w">    </span><span class="c"># The argument specifies the initial mode (insert, &quot;default&quot; or visual).</span>
-<span class="w">    </span><span class="nf">fish_vi_key_bindings</span><span class="w"> </span><span class="no">--no-erase</span><span class="w"> </span><span class="no">insert</span>
-<span class="nf">end</span>
-</pre></div>
-</div>
+<p>To enable vi mode, use <a class="reference internal" href="cmds/fish_vi_key_bindings.html"><span class="doc">fish_vi_key_bindings</span></a> or <a class="reference internal" href="cmds/fish_hybrid_key_bindings.html"><span class="doc">fish_hybrid_key_bindings</span></a> - the latter keeps emacs-style bindings that don’t conflict, while the former is a pure vi-style experience.</p>
 <p>When in vi mode, the <a class="reference internal" href="cmds/fish_mode_prompt.html"><span class="doc">fish_mode_prompt</span></a> function will display a mode indicator to the left of the prompt. To disable this feature, override it with an empty function. To display the mode elsewhere (like in your right prompt), use the output of the <code class="docutils literal notranslate"><span class="pre">fish_default_mode_prompt</span></code> function.</p>
 <p>When a binding switches the mode, it will repaint the mode-prompt if it exists, and the rest of the prompt only if it doesn’t. So if you want a mode-indicator in your <code class="docutils literal notranslate"><span class="pre">fish_prompt</span></code>, you need to erase <code class="docutils literal notranslate"><span class="pre">fish_mode_prompt</span></code> e.g. by adding an empty file at <code class="docutils literal notranslate"><span class="pre">~/.config/fish/functions/fish_mode_prompt.fish</span></code>. (Bindings that change the mode are supposed to call the <cite>repaint-mode</cite> bind function, see <a class="reference internal" href="cmds/bind.html"><span class="doc">bind</span></a>)</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">fish_vi_cursor</span></code> function will be used to change the cursor’s shape depending on the mode in supported terminals. The following snippet can be used to manually configure cursors after enabling vi mode:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># Emulates vim&#39;s cursor shape behavior</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># Emulates vim's cursor shape behavior</span>
 <span class="c"># Set the normal and visual mode cursors to a block</span>
 <span class="nf">set</span><span class="w"> </span><span class="no">fish_cursor_default</span><span class="w"> </span><span class="no">block</span>
 <span class="c"># Set the insert mode cursor to a line</span>
@@ -797,6 +783,8 @@ It is also possible to add all Emacs mode bindings to vi mode by using something
 <li><p><kbd class="kbd docutils literal notranslate">0</kbd> (zero) moves the cursor to beginning of line (remaining in command mode).</p></li>
 <li><p><kbd class="kbd docutils literal notranslate">d,d</kbd> deletes the current line and moves it to the <a class="reference internal" href="#killring"><span class="std std-ref">Copy and paste (Kill Ring)</span></a>.</p></li>
 <li><p><kbd class="kbd docutils literal notranslate">D</kbd> deletes text after the current cursor position and moves it to the <a class="reference internal" href="#killring"><span class="std std-ref">Copy and paste (Kill Ring)</span></a>.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">x</kbd> deletes the character under the cursor and moves it to the <a class="reference internal" href="#killring"><span class="std std-ref">Copy and paste (Kill Ring)</span></a>.</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">s</kbd> deletes the character under the cursor, moves it to the <a class="reference internal" href="#killring"><span class="std std-ref">Copy and paste (Kill Ring)</span></a>, and enters <a class="reference internal" href="#vi-mode-insert"><span class="std std-ref">insert mode</span></a>.</p></li>
 <li><p><kbd class="kbd docutils literal notranslate">p</kbd> pastes text from the <a class="reference internal" href="#killring"><span class="std std-ref">Copy and paste (Kill Ring)</span></a>.</p></li>
 <li><p><kbd class="kbd docutils literal notranslate">u</kbd> undoes the most recent edit of the command line.</p></li>
 <li><p><kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">r</kbd> redoes the most recent edit.</p></li>
@@ -840,20 +828,20 @@ It is also possible to add all Emacs mode bindings to vi mode by using something
 </section>
 </section>
 <section id="custom-bindings">
-<h3>Custom bindings<a class="headerlink" href="#custom-bindings" title="Link to this heading">¶</a></h3>
+<span id="id9"></span><h3>Custom bindings<a class="headerlink" href="#custom-bindings" title="Link to this heading">¶</a></h3>
 <p>In addition to the standard bindings listed here, you can also define your own with <a class="reference internal" href="cmds/bind.html"><span class="doc">bind</span></a>:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># Prints ``^C`` and a new prompt</span>
 <span class="nf">bind</span><span class="w"> </span><span class="no">ctrl-c</span><span class="w"> </span><span class="no">cancel-commandline</span>
 </pre></div>
 </div>
-<p>Put <code class="docutils literal notranslate"><span class="pre">bind</span></code> statements into <a class="reference internal" href="language.html#configuration"><span class="std std-ref">config.fish</span></a> or a function called <code class="docutils literal notranslate"><span class="pre">fish_user_key_bindings</span></code>.</p>
+<p>Put <code class="docutils literal notranslate"><span class="pre">bind</span></code> statements into <a class="reference internal" href="language.html#configuration"><span class="std std-ref">config.fish</span></a>. If you put them in a function called <a class="reference internal" href="cmds/fish_user_key_bindings.html"><span class="doc">fish_user_key_bindings</span></a>, that will be called automatically, for easier organization.</p>
 <p>If you change your mind on a binding and want to go back to fish’s default, you can erase it again:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">--erase</span><span class="w"> </span><span class="no">ctrl-c</span>
 </pre></div>
 </div>
 <p>fish remembers its preset bindings and so it will take effect again. This saves you from having to remember what it was before and add it again yourself.</p>
 <p>If you use <a class="reference internal" href="#vi-mode"><span class="std std-ref">vi bindings</span></a>, note that <code class="docutils literal notranslate"><span class="pre">bind</span></code> will by default bind keys in <a class="reference internal" href="#vi-mode-command"><span class="std std-ref">command mode</span></a>. To bind something in <a class="reference internal" href="#vi-mode-insert"><span class="std std-ref">insert mode</span></a>:</p>
-<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">--mode</span><span class="w"> </span><span class="no">insert</span><span class="w"> </span><span class="no">ctrl-c</span><span class="w"> </span><span class="s1">&#39;commandline -r &quot;&quot;&#39;</span>
+<div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="nf">bind</span><span class="w"> </span><span class="no">--mode</span><span class="w"> </span><span class="no">insert</span><span class="w"> </span><span class="no">ctrl-c</span><span class="w"> </span><span class="s1">'commandline -r ""'</span>
 </pre></div>
 </div>
 <section id="key-sequences">
@@ -861,7 +849,7 @@ It is also possible to add all Emacs mode bindings to vi mode by using something
 <p>To find out the name of a key, you can use <a class="reference internal" href="cmds/fish_key_reader.html"><span class="doc">fish_key_reader</span></a>.</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt; </span><span class="nf">fish_key_reader</span><span class="w"> </span><span class="c"># Press Alt + right-arrow</span>
 <span class="go">Press a key:</span>
-<span class="go">bind alt-right &#39;do something&#39;</span>
+<span class="go">bind alt-right 'do something'</span>
 </pre></div>
 </div>
 <p>Note that the historical way the terminal encodes keys and sends them to the application (fish, in this case) makes a lot of combinations indistinguishable or unbindable. In the usual encoding, <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">i</kbd> <em>is the same</em> as the tab key, and shift cannot be detected when ctrl is also pressed.</p>
@@ -873,12 +861,12 @@ It is also possible to add all Emacs mode bindings to vi mode by using something
 </div>
 <p>Similarly, to disambiguate <em>other</em> keypresses where you’ve bound a subsequence and a longer sequence, fish has <span class="target" id="index-2"></span><a class="reference internal" href="language.html#envvar-fish_sequence_key_delay_ms"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">fish_sequence_key_delay_ms</span></code></a>:</p>
 <div class="highlight-fish-docs-samples notranslate"><div class="highlight"><pre><span></span><span class="c"># This binds the sequence j,k to switch to normal mode in vi mode.</span>
-<span class="c"># If you kept it like that, every time you press &quot;j&quot;,</span>
-<span class="c"># fish would wait for a &quot;k&quot; or other key to disambiguate</span>
+<span class="c"># If you kept it like that, every time you press "j",</span>
+<span class="c"># fish would wait for a "k" or other key to disambiguate</span>
 <span class="nf">bind</span><span class="w"> </span><span class="no">-M</span><span class="w"> </span><span class="no">insert</span><span class="w"> </span><span class="no">-m</span><span class="w"> </span><span class="no">default</span><span class="w"> </span><span class="no">j,k</span><span class="w"> </span><span class="no">cancel</span><span class="w"> </span><span class="no">repaint-mode</span>
 
-<span class="c"># After setting this, fish only waits 200ms for the &quot;k&quot;,</span>
-<span class="c"># or decides to treat the &quot;j&quot; as a separate sequence, inserting it.</span>
+<span class="c"># After setting this, fish only waits 200ms for the "k",</span>
+<span class="c"># or decides to treat the "j" as a separate sequence, inserting it.</span>
 <span class="nf">set</span><span class="w"> </span><span class="no">-g</span><span class="w"> </span><span class="no">fish_sequence_key_delay_ms</span><span class="w"> </span><span class="no">200</span>
 </pre></div>
 </div>
@@ -887,14 +875,14 @@ It is also possible to add all Emacs mode bindings to vi mode by using something
 <section id="copy-and-paste-kill-ring">
 <span id="killring"></span><h3>Copy and paste (Kill Ring)<a class="headerlink" href="#copy-and-paste-kill-ring" title="Link to this heading">¶</a></h3>
 <p>fish uses an Emacs-style kill ring for copy and paste functionality. For example, use <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">k</kbd> (<cite>kill-line</cite>) to cut from the current cursor position to the end of the line. The string that is cut (a.k.a. killed in emacs-ese) is inserted into a list of kills, called the kill ring. To paste the latest value from the kill ring (emacs calls this “yanking”) use <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">y</kbd> (the <code class="docutils literal notranslate"><span class="pre">yank</span></code> input function). After pasting, use <kbd class="kbd docutils literal notranslate">alt</kbd>-<kbd class="kbd docutils literal notranslate">y</kbd> (<code class="docutils literal notranslate"><span class="pre">yank-pop</span></code>) to rotate to the previous kill.</p>
-<p>Copy and paste from outside are also supported, both via the <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">x</kbd> / <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">v</kbd> bindings (the <code class="docutils literal notranslate"><span class="pre">fish_clipboard_copy</span></code> and <code class="docutils literal notranslate"><span class="pre">fish_clipboard_paste</span></code> functions <a class="footnote-reference brackets" href="#id10" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>) and via the terminal’s paste function, for which fish enables “Bracketed Paste Mode”, so it can tell a paste from manually entered text.
+<p>Copy and paste from outside are also supported, both via the <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">x</kbd> / <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">v</kbd> bindings (the <code class="docutils literal notranslate"><span class="pre">fish_clipboard_copy</span></code> and <code class="docutils literal notranslate"><span class="pre">fish_clipboard_paste</span></code> functions <a class="footnote-reference brackets" href="#id11" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>) and via the terminal’s paste function, for which fish enables “Bracketed Paste Mode”, so it can tell a paste from manually entered text.
 In addition, when pasting inside single quotes, pasted single quotes and backslashes are automatically escaped so that the result can be used as a single token by closing the quote after.
 Kill ring entries are stored in <code class="docutils literal notranslate"><span class="pre">fish_killring</span></code> variable.</p>
 <p>The commands <code class="docutils literal notranslate"><span class="pre">begin-selection</span></code> and <code class="docutils literal notranslate"><span class="pre">end-selection</span></code> (unbound by default; used for selection in vi visual mode) control text selection together with cursor movement commands that extend the current selection.
 The variable <span class="target" id="index-3"></span><a class="reference internal" href="language.html#envvar-fish_cursor_selection_mode"><code class="xref std std-envvar docutils literal notranslate"><span class="pre">fish_cursor_selection_mode</span></code></a> can be used to configure if that selection should include the character under the cursor (<code class="docutils literal notranslate"><span class="pre">inclusive</span></code>) or not (<code class="docutils literal notranslate"><span class="pre">exclusive</span></code>). The default is <code class="docutils literal notranslate"><span class="pre">exclusive</span></code>, which works well with any cursor shape. For vi mode, and particularly for the <code class="docutils literal notranslate"><span class="pre">block</span></code> or <code class="docutils literal notranslate"><span class="pre">underscore</span></code> cursor shapes you may prefer <code class="docutils literal notranslate"><span class="pre">inclusive</span></code>.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id10" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id9">3</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id11" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">3</a><span class="fn-bracket">]</span></span>
 <p>These rely on external tools. Currently xsel, xclip, wl-copy/wl-paste and pbcopy/pbpaste are supported.</p>
 </aside>
 </aside>
@@ -913,7 +901,7 @@ The variable <span class="target" id="index-3"></span><a class="reference intern
 <span id="history-search"></span><h3>Searchable command history<a class="headerlink" href="#searchable-command-history" title="Link to this heading">¶</a></h3>
 <p>After a command has been executed, it is remembered in the history list. Any duplicate history items are automatically removed. By pressing the up and down keys, you can search forwards and backwards in the history. If the current command line is not empty when starting a history search, only the commands containing the string entered into the command line are shown.</p>
 <p>By pressing <kbd class="kbd docutils literal notranslate">alt</kbd>-<kbd class="kbd docutils literal notranslate">up</kbd> (<code class="docutils literal notranslate"><span class="pre">↑</span></code>) and <kbd class="kbd docutils literal notranslate">alt</kbd>-<kbd class="kbd docutils literal notranslate">down</kbd> (<code class="docutils literal notranslate"><span class="pre">↓</span></code>), a history search is also performed, but instead of searching for a complete commandline, each commandline is broken into separate elements like it would be before execution, and the history is searched for an element matching that under the cursor.</p>
-<p>For more complicated searches, you can press <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">r</kbd> to open a pager that allows you to search the history. It shows a limited number of entries in one page, press <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">r</kbd> <a class="footnote-reference brackets" href="#id13" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> again to move to the next page and <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">s</kbd> <a class="footnote-reference brackets" href="#id14" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> to move to the previous page. You can change the text to refine your search.</p>
+<p>For more complicated searches, you can press <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">r</kbd> to open a pager that allows you to search the history. It shows a limited number of entries in one page, press <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">r</kbd> <a class="footnote-reference brackets" href="#id14" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> again to move to the next page and <kbd class="kbd docutils literal notranslate">ctrl</kbd>-<kbd class="kbd docutils literal notranslate">s</kbd> <a class="footnote-reference brackets" href="#id15" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a> to move to the previous page. You can change the text to refine your search.</p>
 <p>History searches are case-insensitive unless the search string contains an uppercase character. You can stop a search to edit your search string by pressing <kbd class="kbd docutils literal notranslate">escape</kbd> or <kbd class="kbd docutils literal notranslate">pagedown</kbd>.</p>
 <p>Prefixing the commandline with a space will prevent the entire line from being stored in the history. It will still be available for recall until the next command is executed, but will not be stored on disk. This is to allow you to fix misspellings and such.</p>
 <p>The command history is stored in the file <code class="docutils literal notranslate"><span class="pre">~/.local/share/fish/fish_history</span></code> (or
@@ -925,19 +913,19 @@ The variable <span class="target" id="index-3"></span><a class="reference intern
 <p>To search for previous entries containing the word ‘make’, type <code class="docutils literal notranslate"><span class="pre">make</span></code> in the console and press the up key.</p>
 <p>If the commandline reads <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">m</span></code>, place the cursor over the <code class="docutils literal notranslate"><span class="pre">m</span></code> character and press <kbd class="kbd docutils literal notranslate">alt</kbd>-<kbd class="kbd docutils literal notranslate">up</kbd> (<code class="docutils literal notranslate"><span class="pre">↑</span></code>) to search for previously typed words containing ‘m’.</p>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id13" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id11">4</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id14" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">4</a><span class="fn-bracket">]</span></span>
 <p>Or another binding that triggers the <code class="docutils literal notranslate"><span class="pre">history-pager</span></code> input function. See <a class="reference internal" href="cmds/bind.html"><span class="doc">bind</span></a> for a list.</p>
 </aside>
-<aside class="footnote brackets" id="id14" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id12">5</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id15" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id13">5</a><span class="fn-bracket">]</span></span>
 <p>Or another binding that triggers the <code class="docutils literal notranslate"><span class="pre">pager-toggle-search</span></code> input function.</p>
 </aside>
 </aside>
 </section>
 </section>
 <section id="private-mode">
-<span id="id15"></span><h2>Private mode<a class="headerlink" href="#private-mode" title="Link to this heading">¶</a></h2>
+<span id="id16"></span><h2>Private mode<a class="headerlink" href="#private-mode" title="Link to this heading">¶</a></h2>
 <p>fish has a private mode, in which command history will not be written to the history file on disk. To enable it, either set <code class="docutils literal notranslate"><span class="pre">$fish_private_mode</span></code> to a non-empty value, or launch with <code class="docutils literal notranslate"><span class="pre">fish</span> <span class="pre">--private</span></code> (or <code class="docutils literal notranslate"><span class="pre">fish</span> <span class="pre">-P</span></code> for short).</p>
 <p>If you launch fish with <code class="docutils literal notranslate"><span class="pre">-P</span></code>, it both hides old history and prevents writing history to disk. This is useful to avoid leaking personal information (e.g. for screencasts) or when dealing with sensitive information.</p>
 <p>You can query the variable <code class="docutils literal notranslate"><span class="pre">fish_private_mode</span></code> (<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">test</span> <span class="pre">-n</span> <span class="pre">&quot;$fish_private_mode&quot;</span> <span class="pre">...</span></code>) if you would like to respect the user’s wish for privacy and alter the behavior of your own fish scripts.</p>
@@ -946,8 +934,8 @@ The variable <span class="target" id="index-3"></span><a class="reference intern
 <h2>Navigating directories<a class="headerlink" href="#navigating-directories" title="Link to this heading">¶</a></h2>
 <p id="directory-history">Navigating directories is usually done with the <a class="reference internal" href="cmds/cd.html"><span class="doc">cd</span></a> command, but fish offers some advanced features as well.</p>
 <p>The current working directory can be displayed with the <a class="reference internal" href="cmds/pwd.html"><span class="doc">pwd</span></a> command, or the <code class="docutils literal notranslate"><span class="pre">$PWD</span></code> <a class="reference internal" href="language.html#variables-special"><span class="std std-ref">special variable</span></a>. Usually your prompt already does this.</p>
-<section id="id16">
-<h3>Directory history<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Directory history<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <p>fish automatically keeps a trail of the recent visited directories with <a class="reference internal" href="cmds/cd.html"><span class="doc">cd</span></a> by storing this history in the <code class="docutils literal notranslate"><span class="pre">dirprev</span></code> and <code class="docutils literal notranslate"><span class="pre">dirnext</span></code> variables.</p>
 <p>Several commands are provided to interact with this directory history:</p>
 <ul class="simple">
@@ -958,7 +946,7 @@ The variable <span class="target" id="index-3"></span><a class="reference intern
 </ul>
 </section>
 <section id="directory-stack">
-<span id="id17"></span><h3>Directory stack<a class="headerlink" href="#directory-stack" title="Link to this heading">¶</a></h3>
+<span id="id18"></span><h3>Directory stack<a class="headerlink" href="#directory-stack" title="Link to this heading">¶</a></h3>
 <p>Another set of commands, usually also available in other shells like bash, deal with the directory stack. Stack handling is not automatic and needs explicit calls of the following commands:</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="cmds/dirs.html"><span class="doc">dirs</span></a> prints the stack</p></li>
@@ -983,7 +971,7 @@ The variable <span class="target" id="index-3"></span><a class="reference intern
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
         <li class="nav-item nav-item-this"><a href="">Interactive use</a></li>
@@ -1018,7 +1006,7 @@ The variable <span class="target" id="index-3"></span><a class="reference intern
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.

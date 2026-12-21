@@ -5,10 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>functions - print or erase functions &#8212; fish-shell 4.9.3 documentation</title>
+    <title>functions - print or erase functions &#8212; fish-shell 4.10.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=4da8bbd6" />
     <link rel="stylesheet" type="text/css" href="../_static/pydoctheme.css?v=f89b4716" />
-    <script src="../_static/documentation_options.js?v=07525500"></script>
+    <script src="../_static/documentation_options.js?v=27e24ea9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -26,7 +26,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" accesskey="U">Commands</a> &#187;</li>
@@ -129,10 +129,10 @@
 </dd>
 <dt><strong>-e</strong> or <strong>--erase</strong></dt><dd><p>Causes the specified functions to be erased. This also means that it is prevented from autoloading in the current session. Use <a class="reference internal" href="funcsave.html"><span class="doc">funcsave</span></a> to remove the saved copy.</p>
 </dd>
-<dt><strong>-D</strong> or <strong>--details</strong></dt><dd><p>Reports the path name where the specified function is defined or could be autoloaded, <code class="docutils literal notranslate"><span class="pre">stdin</span></code> if the function was defined interactively or on the command line or by reading standard input, <strong>-</strong> if the function was created via <a class="reference internal" href="source.html"><span class="doc">source</span></a>, and <code class="docutils literal notranslate"><span class="pre">n/a</span></code> if the function isn’t available. (Functions created via <a class="reference internal" href="alias.html"><span class="doc">alias</span></a> will return <strong>-</strong>, because <code class="docutils literal notranslate"><span class="pre">alias</span></code> uses <code class="docutils literal notranslate"><span class="pre">source</span></code> internally. Copied functions will return where the function was copied.) If the <strong>--verbose</strong> option is also specified then five lines are written:</p>
+<dt><strong>-D</strong> or <strong>--details</strong></dt><dd><p>Reports the path name where the specified function is defined or could be autoloaded, <code class="docutils literal notranslate"><span class="pre">stdin</span></code> if the function was defined interactively or on the command line or by reading standard input, <strong>-</strong> if the function was created via <a class="reference internal" href="source.html"><span class="doc">source</span></a>, and <code class="docutils literal notranslate"><span class="pre">n/a</span></code> if the function isn’t available. (Copied functions will return where the function was copied.) If the <strong>--verbose</strong> option is also specified then five lines are written:</p>
 <ul class="simple">
 <li><p>the path name as already described,</p></li>
-<li><p>if the function was copied, the path name to where the function was originally defined, otherwise <code class="docutils literal notranslate"><span class="pre">autoloaded</span></code>, <code class="docutils literal notranslate"><span class="pre">not-autoloaded</span></code> or <code class="docutils literal notranslate"><span class="pre">n/a</span></code>,</p></li>
+<li><p>some unspecified text. Exists for backwards compatibility</p></li>
 <li><p>the line number within the file or zero if not applicable,</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">scope-shadowing</span></code> if the function shadows the vars in the calling function (the normal case if it wasn’t defined with <strong>--no-scope-shadowing</strong>), else <code class="docutils literal notranslate"><span class="pre">no-scope-shadowing</span></code>, or <code class="docutils literal notranslate"><span class="pre">n/a</span></code> if the function isn’t defined,</p></li>
 <li><p>the function description minimally escaped so it is a single line, or <code class="docutils literal notranslate"><span class="pre">n/a</span></code> if the function isn’t defined or has no description.</p></li>
@@ -143,7 +143,7 @@
 </dd>
 <dt><strong>-n</strong> or <strong>--names</strong></dt><dd><p>Lists the names of all defined functions.</p>
 </dd>
-<dt><strong>-q</strong> or <strong>--query</strong></dt><dd><p>Tests if the specified functions exist.</p>
+<dt><strong>-q</strong> or <strong>--query</strong></dt><dd><p>Tests if any of the specified functions exist. If any exist, it returns 0, 1 otherwise.</p>
 </dd>
 <dt><strong>-v</strong> or <strong>--verbose</strong></dt><dd><p>Make some output more verbose.</p>
 </dd>
@@ -161,7 +161,8 @@
 <p>If any non-option parameters are given, the definition of the specified functions are printed.</p>
 <p>Copying a function using <code class="docutils literal notranslate"><span class="pre">-c</span></code> copies only the body of the function, and does not attach any event notifications from the original function.</p>
 <p>Only one function’s description can be changed in a single invocation of <code class="docutils literal notranslate"><span class="pre">functions</span> <span class="pre">-d</span></code>.</p>
-<p>The exit status of <code class="docutils literal notranslate"><span class="pre">functions</span></code> is the number of functions specified in the argument list that do not exist, which can be used in concert with the <code class="docutils literal notranslate"><span class="pre">-q</span></code> option.</p>
+<p>With <strong>-q</strong> or <strong>--query</strong>, <code class="docutils literal notranslate"><span class="pre">functions</span></code> returns 0 if any of the named functions exist, matching <a class="reference internal" href="type.html"><span class="doc">type</span></a>, <a class="reference internal" href="command.html"><span class="doc">command</span></a> and <a class="reference internal" href="builtin.html"><span class="doc">builtin</span></a>.
+Without <strong>-q</strong>, the exit status is the number of functions specified in the argument list that do not exist.</p>
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">¶</a></h2>
@@ -169,7 +170,7 @@
 <span class="c"># Displays a list of currently-defined functions</span>
 
 <span class="nf">functions</span><span class="w"> </span><span class="no">-c</span><span class="w"> </span><span class="no">foo</span><span class="w"> </span><span class="no">bar</span>
-<span class="c"># Copies the &#39;foo&#39; function to a new function called &#39;bar&#39;</span>
+<span class="c"># Copies the 'foo' function to a new function called 'bar'</span>
 
 <span class="nf">functions</span><span class="w"> </span><span class="no">-e</span><span class="w"> </span><span class="no">bar</span>
 <span class="c"># Erases the function ``bar``</span>
@@ -196,7 +197,7 @@
              style="width: 80px; height: 80px; vertical-align: middle; margin-top: -1px"/></li>
     <li><a href="https://fishshell.com/">fish-shell</a> &#187;</li>
     
-    <a href="../index.html">fish-shell 4.9.3 documentation</a> &#187;
+    <a href="../index.html">fish-shell 4.10.0 documentation</a> &#187;
     
 
           <li class="nav-item nav-item-1"><a href="../commands.html" >Commands</a> &#187;</li>
@@ -232,7 +233,7 @@
 </div>
 
 <script type="text/javascript">
- FISH_DOCS_VERSION = "4.9";
+ FISH_DOCS_VERSION = "4.10";
 
  function copy_to_clipboard(it) {
      // Find the pre tag we're interested in.
